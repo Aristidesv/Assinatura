@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assinar PDF Online</title>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <!-- PDF-Lib -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Assinar PDF com Texto</h2>
+  <input type="file" id="pdfFile" accept="application/pdf"><br>
+  <input type="text" id="signatureText" placeholder="Digite sua assinatura"><br>
+  <select id="fontSelector">
+    <option value="Helvetica">Helvetica</option>
+    <option value="Courier">Courier</option>
+    <option value="TimesRoman">Times Roman</option>
+  </select>
+  <input type="number" id="fontSize" placeholder="Tamanho da fonte" value="18" min="10" max="50"><br>
+  <button onclick="placeSignature()">Criar assinatura</button>
+
+  <div id="pdfViewer">
+    <canvas id="pdfCanvas"></canvas>
+    <div id="signature" draggable="true">Assinatura</div>
+  </div>
+
+  <br>
+  <button onclick="generateSignedPDF()">Baixar PDF Assinado</button>
+
+  <footer>
+    <p>Desenvolvido por Aristides Vundo</p>
+    <a href="https://github.com" target="_blank">GitHub</a>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
